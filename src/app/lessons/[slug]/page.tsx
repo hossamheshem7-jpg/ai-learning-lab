@@ -15,6 +15,10 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+// الصفحة بأكملها تعتمد على الـ slug (عنوان، محتوى، تنقل) — لا يوجد هيكل مشترك
+// يستحق الجلب المسبق، لذا نسمح للمسار بأن يكون blocking بدل تحذير instant-navigation
+export const instant = false;
+
 export function generateStaticParams() {
   return lessons.map((l) => ({ slug: l.slug }));
 }
