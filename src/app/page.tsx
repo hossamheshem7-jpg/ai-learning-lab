@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   BookOpen,
   Bot,
+  Clapperboard,
   Code2,
   FlaskConical,
   FolderGit2,
@@ -23,18 +24,28 @@ const features = [
     title: "دروس مبسّطة بالعربية",
     text: "من مفاهيم النماذج اللغوية إلى RAG والوكلاء والضبط الدقيق — بلغة واضحة وأمثلة عملية دون حشو أكاديمي.",
     color: "from-indigo-500 to-violet-500",
+    href: "/lessons",
   },
   {
     icon: FlaskConical,
     title: "مختبر حي ومباشر",
     text: "تحدّث مع نماذج ذكاء اصطناعي حقيقية مجانية من متصفحك، بدّل النماذج وقارن الإجابات، وشاهد الرد يُكتب حرفاً بحرف.",
     color: "from-cyan-500 to-sky-500",
+    href: "/playground",
   },
   {
     icon: FolderGit2,
     title: "مكتبة مشاريع رائجة",
     text: "أفضل مشاريع GitHub المفتوحة هذا الأسبوع مصنّفة حسب المجال، لتستلهم وتتتبع أحدث ما يبنيه المجتمع.",
     color: "from-emerald-500 to-teal-500",
+    href: "/projects",
+  },
+  {
+    icon: Clapperboard,
+    title: "استوديو وسائط مفتوح",
+    text: "نماذج صور وفيديو مفتوحة المصدر (FLUX وWan وLTX وغيرها) مع الرخص ومتطلبات كارت الشاشة ودليل تشغيل محلي كامل.",
+    color: "from-fuchsia-500 to-rose-500",
+    href: "/media",
   },
 ];
 
@@ -87,8 +98,8 @@ export default function Home() {
 
           <p className="animate-fade-up mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg sm:leading-9">
             دروس عملية باللغة العربية، مختبر تفاعلي تتحدث فيه مع نماذج حقيقية
-            مجاناً، ومكتبة مشاريع GitHub الأكثر رواجاً — كل ما تحتاجه لتنطلق من
-            الفهم إلى البناء.
+            مجاناً، مكتبة مشاريع GitHub الأكثر رواجاً، واستوديو وسائط لتوليد
+            الصور والفيديو محلياً — كل ما تحتاجه لتنطلق من الفهم إلى البناء.
           </p>
 
           <div className="animate-fade-up mt-9 flex flex-col items-center gap-3 sm:flex-row">
@@ -141,17 +152,29 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {features.map((f) => (
-            <div key={f.title} className="card card-hover p-6">
+            <Link
+              key={f.title}
+              href={f.href}
+              className="card card-hover group flex flex-col p-6"
+            >
               <span
                 className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${f.color} text-white shadow-lg`}
               >
                 <f.icon size={22} />
               </span>
-              <h3 className="mt-5 text-lg font-bold">{f.title}</h3>
-              <p className="mt-2.5 text-sm leading-7 text-slate-400">{f.text}</p>
-            </div>
+              <h3 className="mt-5 text-lg font-bold transition group-hover:text-indigo-300">
+                {f.title}
+              </h3>
+              <p className="mt-2.5 flex-1 text-sm leading-7 text-slate-400">
+                {f.text}
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-300">
+                اكتشف المزيد
+                <ArrowLeft size={14} />
+              </span>
+            </Link>
           ))}
         </div>
       </section>

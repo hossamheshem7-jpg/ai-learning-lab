@@ -9,6 +9,7 @@ const links = [
   { href: "/", label: "الرئيسية" },
   { href: "/lessons", label: "الدروس" },
   { href: "/projects", label: "المشاريع" },
+  { href: "/media", label: "الوسائط" },
   { href: "/playground", label: "المختبر" },
 ];
 
@@ -37,7 +38,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -62,7 +63,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-slate-200 md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-slate-200 lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="فتح القائمة"
           aria-expanded={open}
@@ -72,7 +73,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-white/10 px-4 pb-4 pt-2 md:hidden">
+        <div className="border-t border-white/10 px-4 pb-4 pt-2 lg:hidden">
           <div className="flex flex-col gap-1">
             {links.map((l) => (
               <Link

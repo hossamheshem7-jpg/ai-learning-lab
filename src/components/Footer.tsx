@@ -14,7 +14,8 @@ export default function Footer() {
           </div>
           <p className="mt-3 max-w-sm text-sm leading-7 text-slate-400">
             منصة عربية مفتوحة لتعلّم مفاهيم الذكاء الاصطناعي وتطبيقها عملياً:
-            دروس مبسطة، مختبر محادثة حي، ومكتبة مشاريع مفتوحة المصدر.
+            دروس مبسطة، مختبر محادثة حي، مكتبة مشاريع، واستوديو وسائط مفتوح
+            المصدر.
           </p>
         </div>
 
@@ -34,6 +35,11 @@ export default function Footer() {
             <li>
               <Link href="/projects" className="transition hover:text-indigo-300">
                 مكتبة المشاريع
+              </Link>
+            </li>
+            <li>
+              <Link href="/media" className="transition hover:text-indigo-300">
+                استوديو الوسائط
               </Link>
             </li>
             <li>
