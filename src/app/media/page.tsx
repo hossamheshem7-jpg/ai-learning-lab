@@ -29,11 +29,14 @@ import { mediaItems } from "@/lib/media";
 export const metadata: Metadata = {
   title: "استوديو الوسائط",
   description:
-    "ولّد صوراً مجاناً داخل الموقع عبر FLUX.1 [schnell] على Cloudflare Workers AI، واستكشف مكتبة عربية لنماذج الصور والفيديو المفتوحة المصدر: FLUX وZ-Image وQwen-Image وWan 2.2 وHunyuanVideo وLTX-2 مع أدلة التشغيل المحلي ومتطلبات كارت الشاشة.",
+    "ولّد صوراً مجاناً داخل الموقع عبر FLUX.1 [schnell]، أو ارفع صورة لتعديلها عبر FLUX.2 [klein] 4B على Cloudflare Workers AI، واستكشف مكتبة عربية لنماذج الصور والفيديو المفتوحة المصدر: FLUX وZ-Image وQwen-Image وWan 2.2 وHunyuanVideo وLTX-2 مع أدلة التشغيل المحلي ومتطلبات كارت الشاشة.",
   keywords: [
     "مولّد صور مجاني",
+    "تعديل الصور بالذكاء الاصطناعي",
+    "رفع صورة وتعديلها",
     "توليد الصور بالذكاء الاصطناعي",
     "FLUX schnell",
+    "FLUX.2 klein",
     "Cloudflare Workers AI",
     "توليد الصور",
     "توليد الفيديو",
@@ -87,8 +90,8 @@ const honesty = [
     icon: Cloud,
     color: "text-sky-300",
     border: "border-sky-400/20 bg-sky-500/[0.05]",
-    title: "Cloudflare Workers AI — صور مجانية بحدود",
-    text: "10,000 Neurons يومياً مجاناً وبدون بطاقة، وتشمل توليد الصور عبر FLUX.1 [schnell] — وهو ما يشغّل مولّد الصور أعلاه. الحصة يومية وتتجدد عند الساعة 00:00 UTC.",
+    title: "Cloudflare Workers AI — توليد وتعديل بحدود",
+    text: "10,000 Neurons يومياً مجاناً وبدون بطاقة، وتشمل توليد الصور عبر FLUX.1 [schnell] وتعديل الصور المرفوعة عبر FLUX.2 [klein] 4B — وهما ما يشغّلان الاستوديو أعلاه. الحصة يومية وتتجدد عند الساعة 00:00 UTC.",
   },
   {
     icon: Sparkles,
@@ -153,14 +156,14 @@ export default function MediaPage() {
           هنا وعلى جهازك
         </h1>
         <p className="mt-4 text-sm leading-8 text-slate-400 sm:text-base">
-          ولّد صورة من وصفك{" "}
+          ولّد صورة من وصفك أو ارفع صورة لتعديلها{" "}
           <span className="font-bold text-slate-200">
             مجاناً مباشرةً داخل الصفحة
           </span>{" "}
-          عبر FLUX.1 [schnell] على Cloudflare Workers AI، ثم استكشف مكتبة عربية
-          منتقاة لأفضل النماذج المفتوحة المصدر: FLUX وZ-Image وQwen-Image للصور،
-          وWan 2.2 وHunyuanVideo وLTX-2 للفيديو — مع الرخص ومتطلبات كارت الشاشة
-          ودليل تشغيل محلي من الصفر.
+          عبر FLUX.1 [schnell] وFLUX.2 [klein] 4B على Cloudflare Workers AI، ثم
+          استكشف مكتبة عربية منتقاة لأفضل النماذج المفتوحة المصدر: FLUX
+          وZ-Image وQwen-Image للصور، وWan 2.2 وHunyuanVideo وLTX-2 للفيديو — مع
+          الرخص ومتطلبات كارت الشاشة ودليل تشغيل محلي من الصفر.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
@@ -168,7 +171,7 @@ export default function MediaPage() {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-fuchsia-500 to-indigo-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-fuchsia-600/25 transition hover:brightness-110"
           >
             <Sparkles size={17} />
-            جرّب مولّد الصور مجاناً
+            ولّد أو عدّل صورتك مجاناً
           </a>
           <a
             href="#library"
@@ -198,16 +201,19 @@ export default function MediaPage() {
         <div className="mb-7 max-w-3xl">
           <span className="chip border-fuchsia-400/30 bg-fuchsia-500/10 text-fuchsia-200">
             <Sparkles size={14} />
-            مولّد الصور المجاني — يعمل الآن
+            مولّد ومعدّل الصور المجاني — يعمل الآن
           </span>
           <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">
             ولّد صورة من وصفك{" "}
-            <span className="text-gradient">مجاناً وفي ثوانٍ</span>
+            <span className="text-gradient">أو عدّل صورة ترفعها</span> مجاناً
+            وفي ثوانٍ
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-8 text-slate-400">
-            اكتب وصفاً بالعربية أو الإنجليزية، اختر الأسلوب وعدد الخطوات، وسيرسمها
-            لك نموذج FLUX.1 [schnell] عبر Cloudflare Workers AI — دون بطاقة ائتمان
-            وضمن حصة يومية مجانية.
+            اكتب وصفاً بالعربية أو الإنجليزية واختر الأسلوب وعدد الخطوات
+            ليرسمها FLUX.1 [schnell]، أو ارفع صورة (JPG أو PNG أو WebP) ليعدّلها
+            FLUX.2 [klein] 4B مع الحفاظ على التكوين — كل ذلك عبر Cloudflare
+            Workers AI دون بطاقة ائتمان وضمن حصة يومية مجانية. الصورة المرفوعة
+            تُضبط تلقائياً على أقل من 512×512 قبل الإرسال.
           </p>
         </div>
         <ImageStudio />
@@ -298,9 +304,9 @@ export default function MediaPage() {
           </p>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {/* الخطوة 1 */}
-          <div className="card p-6">
+          <div className="card min-w-0 p-6">
             <div className="flex items-start justify-between gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500 text-white shadow-lg">
                 <Monitor size={20} />
@@ -342,7 +348,7 @@ export default function MediaPage() {
           </div>
 
           {/* الخطوة 2 */}
-          <div className="card p-6">
+          <div className="card min-w-0 p-6">
             <div className="flex items-start justify-between gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-lg">
                 <Terminal size={20} />
@@ -383,7 +389,7 @@ export default function MediaPage() {
           </div>
 
           {/* الخطوة 3 */}
-          <div className="card p-6">
+          <div className="card min-w-0 p-6">
             <div className="flex items-start justify-between gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-lg">
                 <Cpu size={20} />
@@ -429,7 +435,7 @@ export default function MediaPage() {
           </div>
 
           {/* الخطوة 4 */}
-          <div className="card p-6">
+          <div className="card min-w-0 p-6">
             <div className="flex items-start justify-between gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-lg">
                 <Rocket size={20} />
@@ -456,8 +462,8 @@ rain outside the window, cinematic lighting, 35mm photo`}
         </div>
 
         {/* ===== للمبرمجين ===== */}
-        <div className="card mt-6 grid gap-6 p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div>
+        <div className="card mt-6 grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div className="min-w-0">
             <span className="chip border-cyan-400/30 bg-cyan-500/10 text-cyan-200">
               <Code2 size={14} />
               للمبرمجين
@@ -490,12 +496,12 @@ rain outside the window, cinematic lighting, 35mm photo`}
               جاهز لأول صورة أو مقطع فيديو؟
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-8 text-slate-300">
-              ولّد صورتك الأولى مجاناً{" "}
+              ولّد صورتك الأولى أو عدّل صورة ترفعها مجاناً{" "}
               <a
                 href="#generator"
                 className="font-bold text-white underline underline-offset-4 transition hover:text-fuchsia-200"
               >
-                من المولّد أعلى الصفحة
+                من الاستوديو أعلى الصفحة
               </a>
               ، ثم ابدأ بنموذج خفيف يناسب بطاقتك لتوليد الصور والفيديو محلياً
               بلا حدود، أو جرّب المحادثة مع النماذج المجانية في المختبر.
@@ -506,7 +512,7 @@ rain outside the window, cinematic lighting, 35mm photo`}
                 className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-xl transition hover:bg-fuchsia-50"
               >
                 <Sparkles size={17} />
-                جرّب مولّد الصور
+                جرّب المولّد
               </a>
               <a
                 href="#library"
