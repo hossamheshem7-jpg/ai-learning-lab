@@ -23,13 +23,18 @@ import {
   Wrench,
 } from "lucide-react";
 import MediaLibrary from "@/components/MediaLibrary";
+import ImageStudio from "@/components/ImageStudio";
 import { mediaItems } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "استوديو الوسائط",
   description:
-    "مكتبة عربية لنماذج الصور والفيديو المفتوحة المصدر: FLUX وZ-Image وQwen-Image وWan 2.2 وHunyuanVideo وLTX-2 مع أدلة التشغيل المحلي ومتطلبات كارت الشاشة.",
+    "ولّد صوراً مجاناً داخل الموقع عبر FLUX.1 [schnell] على Cloudflare Workers AI، واستكشف مكتبة عربية لنماذج الصور والفيديو المفتوحة المصدر: FLUX وZ-Image وQwen-Image وWan 2.2 وHunyuanVideo وLTX-2 مع أدلة التشغيل المحلي ومتطلبات كارت الشاشة.",
   keywords: [
+    "مولّد صور مجاني",
+    "توليد الصور بالذكاء الاصطناعي",
+    "FLUX schnell",
+    "Cloudflare Workers AI",
     "توليد الصور",
     "توليد الفيديو",
     "نماذج مفتوحة المصدر",
@@ -83,7 +88,7 @@ const honesty = [
     color: "text-sky-300",
     border: "border-sky-400/20 bg-sky-500/[0.05]",
     title: "Cloudflare Workers AI — صور مجانية بحدود",
-    text: "10,000 Neurons يومياً مجاناً وبدون بطاقة، وتشمل توليد الصور عبر FLUX. يحتاج حساب Cloudflare وAPI Token — وهو مسارنا المقترح لإضافة مولّد صور داخل الموقع.",
+    text: "10,000 Neurons يومياً مجاناً وبدون بطاقة، وتشمل توليد الصور عبر FLUX.1 [schnell] — وهو ما يشغّل مولّد الصور أعلاه. الحصة يومية وتتجدد عند الساعة 00:00 UTC.",
   },
   {
     icon: Sparkles,
@@ -144,18 +149,38 @@ export default function MediaPage() {
           استوديو الوسائط — مصادر مفتوحة
         </span>
         <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">
-          ولّد <span className="text-gradient">الصور والفيديو</span> محلياً…
-          مجاناً وبلا حدود
+          ولّد <span className="text-gradient">الصور والفيديو</span> مجاناً…
+          هنا وعلى جهازك
         </h1>
         <p className="mt-4 text-sm leading-8 text-slate-400 sm:text-base">
-          مكتبة عربية منتقاة لأفضل النماذج المفتوحة المصدر على GitHub لتوليد
-          الصور والفيديو: FLUX وZ-Image وQwen-Image للصور، وWan 2.2 وHunyuanVideo
-          وLTX-2 للفيديو. لكل نموذج الرخصة، متطلبات كارت الشاشة، والمستوى، مع دليل
-          تشغيل عملي من الصفر.
+          ولّد صورة من وصفك{" "}
+          <span className="font-bold text-slate-200">
+            مجاناً مباشرةً داخل الصفحة
+          </span>{" "}
+          عبر FLUX.1 [schnell] على Cloudflare Workers AI، ثم استكشف مكتبة عربية
+          منتقاة لأفضل النماذج المفتوحة المصدر: FLUX وZ-Image وQwen-Image للصور،
+          وWan 2.2 وHunyuanVideo وLTX-2 للفيديو — مع الرخص ومتطلبات كارت الشاشة
+          ودليل تشغيل محلي من الصفر.
         </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="#generator"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-fuchsia-500 to-indigo-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-fuchsia-600/25 transition hover:brightness-110"
+          >
+            <Sparkles size={17} />
+            جرّب مولّد الصور مجاناً
+          </a>
+          <a
+            href="#library"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-slate-100 transition hover:border-indigo-400/40 hover:bg-indigo-500/10"
+          >
+            <Layers size={17} />
+            استعرض المكتبة
+          </a>
+        </div>
       </div>
 
-      <div className="mb-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mb-14 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map((s) => (
           <div
             key={s.label}
@@ -167,6 +192,26 @@ export default function MediaPage() {
           </div>
         ))}
       </div>
+
+      {/* ===== مولّد الصور المجاني ===== */}
+      <section id="generator" className="mb-16 scroll-mt-24">
+        <div className="mb-7 max-w-3xl">
+          <span className="chip border-fuchsia-400/30 bg-fuchsia-500/10 text-fuchsia-200">
+            <Sparkles size={14} />
+            مولّد الصور المجاني — يعمل الآن
+          </span>
+          <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">
+            ولّد صورة من وصفك{" "}
+            <span className="text-gradient">مجاناً وفي ثوانٍ</span>
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-8 text-slate-400">
+            اكتب وصفاً بالعربية أو الإنجليزية، اختر الأسلوب وعدد الخطوات، وسيرسمها
+            لك نموذج FLUX.1 [schnell] عبر Cloudflare Workers AI — دون بطاقة ائتمان
+            وضمن حصة يومية مجانية.
+          </p>
+        </div>
+        <ImageStudio />
+      </section>
 
       {/* ===== الحقيقة أولاً ===== */}
       <section className="mb-16">
@@ -445,14 +490,27 @@ rain outside the window, cinematic lighting, 35mm photo`}
               جاهز لأول صورة أو مقطع فيديو؟
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-8 text-slate-300">
-              ابدأ بنموذج خفيف يناسب بطاقتك، وبينما تُحمّل الأوزان جرّب المحادثة
-              مع النماذج المجانية في المختبر. الخطوة التالية للموقع: توليد صور
-              مجاني داخل الصفحة عبر Cloudflare Workers AI بعد إضافة الحساب.
+              ولّد صورتك الأولى مجاناً{" "}
+              <a
+                href="#generator"
+                className="font-bold text-white underline underline-offset-4 transition hover:text-fuchsia-200"
+              >
+                من المولّد أعلى الصفحة
+              </a>
+              ، ثم ابدأ بنموذج خفيف يناسب بطاقتك لتوليد الصور والفيديو محلياً
+              بلا حدود، أو جرّب المحادثة مع النماذج المجانية في المختبر.
             </p>
-            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href="#generator"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-xl transition hover:bg-fuchsia-50"
+              >
+                <Sparkles size={17} />
+                جرّب مولّد الصور
+              </a>
               <a
                 href="#library"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-xl transition hover:bg-indigo-100"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10"
               >
                 استعرض المكتبة
                 <ArrowLeft size={16} />

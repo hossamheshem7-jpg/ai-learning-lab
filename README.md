@@ -9,9 +9,10 @@
 
 - **📚 دروس عربية مبسطة** — 6 دروس كاملة: أساسيات النماذج اللغوية، هندسة الأوامر، RAG، الوكلاء، الضبط الدقيق، وبناء تطبيقك الأول.
 - **🧪 مختبر تفاعلي** — محادثة متدفقة (Streaming) مع نماذج مجانية عبر OpenRouter، مع اختيار النموذج وشخصية المساعد وإيقاف التوليد.
+- **🎨 مولّد صور مجاني** — ولّد صوراً من وصفك مباشرةً داخل `/media` عبر FLUX.1 [schnell] على Cloudflare Workers AI: أمثلة جاهزة، 6 أساليب، 4/6/8 خطوات، تحميل الصورة وإعادة التوليد — دون بطاقة ائتمان وضمن حصة يومية مجانية (10,000 Neurons).
 - **🗂️ مكتبة مشاريع GitHub** — 12 مشروعاً رائجاً (ديسمبر 2026) مع بحث وتصنيف وترتيب.
 - **🎬 استوديو الوسائط** — مكتبة عربية لـ 14 مصدراً مفتوح المصدر لتوليد الصور والفيديو (FLUX، Z-Image، Qwen-Image، Wan 2.2، HunyuanVideo 1.5، LTX-2، ComfyUI…) مع البحث والتصفية حسب النوع والمستوى، والرخصة، ومتطلبات كارت الشاشة، ودليل تشغيل محلي من الصفر.
-- **🔒 مفتاح آمن** — نداءات OpenRouter تمر عبر Route Handler في الخادم، والمفتاح لا يصل إلى المتصفح.
+- **🔒 مفاتيح آمنة** — نداءات OpenRouter وCloudflare تمر عبر Route Handlers في الخادم، والمفاتيح لا تصل إلى المتصفح.
 
 ## التشغيل
 
@@ -35,6 +36,21 @@ OPENROUTER_API_KEY=sk-or-...
 
 > قائمة النماذج المجانية تُجلب تلقائياً من OpenRouter (كل النماذج ذات السعر 0)، فلا حاجة لتحديث المعرّفات يدوياً.
 
+## إعداد مولّد الصور (Cloudflare Workers AI)
+
+1. سجّل في Cloudflare (مجاني، بدون بطاقة) وافتح **Workers & Pages ← Workers AI** ثم زر **Use REST API**.
+2. انسخ **Account ID**، وأنشئ **Workers AI API Token** (صلاحيات Read + Edit). استخدم API Token (يبدأ عادةً بـ `cfut_` أو `cfat_`) وليس Global API Key (`cfk_`).
+3. أضف القيمتين إلى `.env.local` (انظر `.env.example`):
+
+```env
+CLOUDFLARE_ACCOUNT_ID=...
+CLOUDFLARE_API_TOKEN=...
+```
+
+4. أعد تشغيل الخادم (`npm run dev`).
+
+> الحصة المجانية 10,000 Neurons يومياً وتتجدد عند 00:00 UTC. إن لم تضبط المتغيرين سيعمل الموقع، وسيعرض المولّد رسالة إعداد واضحة بدلاً من الصورة. راجع [توثيق Workers AI REST API](https://developers.cloudflare.com/workers-ai/get-started/rest-api/).
+
 ## بنية المشروع
 
 ```
@@ -49,11 +65,13 @@ src/
 │   ├── playground/page.tsx         # المختبر التفاعلي
 │   └── api/
 │       ├── models/route.ts         # النماذج المجانية من OpenRouter
-│       └── chat/route.ts           # بروكسي المحادثة المتدفقة
+│       ├── chat/route.ts           # بروكسي المحادثة المتدفقة
+│       └── image/route.ts          # مولّد الصور عبر Cloudflare FLUX (يخفي التوكن)
 ├── components/
 │   ├── Navbar.tsx
 │   ├── Footer.tsx
 │   ├── ChatPlayground.tsx          # واجهة المحادثة (Client)
+│   ├── ImageStudio.tsx             # واجهة مولّد الصور (Client)
 │   ├── MediaLibrary.tsx            # بحث وتصفية مكتبة الوسائط (Client)
 │   └── ProjectsGrid.tsx            # بحث وتصنيف المشاريع (Client)
 └── lib/
@@ -80,7 +98,7 @@ src/
 الموقع منشور على [Vercel](https://vercel.com) والنسخة الحية متاحة على:
 **https://ai-learning-lab-two.vercel.app**
 
-- متغير البيئة `OPENROUTER_API_KEY` مضبوط على Vercel لبيئتي Production وPreview.
+- متغيرات البيئة `OPENROUTER_API_KEY` و`CLOUDFLARE_ACCOUNT_ID` و`CLOUDFLARE_API_TOKEN` مضبوطة على Vercel لبيئات Production وPreview وDevelopment.
 - رابط مباشر يتم تحديثه يدوياً من الطرفية: `npx vercel --prod`
 - وللنشر التلقائي عند كل `git push`، اربط حساب GitHub من:
   https://vercel.com/account/login-connections ثم نفّذ `npx vercel git connect`.
