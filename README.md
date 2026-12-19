@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# معمل الذكاء الاصطناعي 🧠
 
-## Getting Started
+منصة عربية تفاعلية (RTL) لتعلّم الذكاء الاصطناعي وتطبيقه عملياً، مبنية بـ **Next.js 16 + Tailwind CSS 4**.
 
-First, run the development server:
+## المزايا
+
+- **📚 دروس عربية مبسطة** — 6 دروس كاملة: أساسيات النماذج اللغوية، هندسة الأوامر، RAG، الوكلاء، الضبط الدقيق، وبناء تطبيقك الأول.
+- **🧪 مختبر تفاعلي** — محادثة متدفقة (Streaming) مع نماذج مجانية عبر OpenRouter، مع اختيار النموذج وشخصية المساعد وإيقاف التوليد.
+- **🗂️ مكتبة مشاريع GitHub** — 12 مشروعاً رائجاً (ديسمبر 2026) مع بحث وتصنيف وترتيب.
+- **🔒 مفتاح آمن** — نداءات OpenRouter تمر عبر Route Handler في الخادم، والمفتاح لا يصل إلى المتصفح.
+
+## التشغيل
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ثم افتح http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## إعداد المختبر (OpenRouter)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. أنشئ مفتاحاً مجانياً من https://openrouter.ai/keys
+2. أنشئ ملف `.env.local` بجوار `package.json`:
 
-## Learn More
+```env
+OPENROUTER_API_KEY=sk-or-...
+```
 
-To learn more about Next.js, take a look at the following resources:
+3. أعد تشغيل الخادم (`npm run dev`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> قائمة النماذج المجانية تُجلب تلقائياً من OpenRouter (كل النماذج ذات السعر 0)، فلا حاجة لتحديث المعرّفات يدوياً.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## بنية المشروع
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── page.tsx                    # الرئيسية
+│   ├── lessons/
+│   │   ├── page.tsx                # قائمة الدروس
+│   │   └── [slug]/page.tsx         # صفحة الدرس (SSG)
+│   ├── projects/page.tsx           # مكتبة المشاريع
+│   ├── playground/page.tsx         # المختبر التفاعلي
+│   └── api/
+│       ├── models/route.ts         # النماذج المجانية من OpenRouter
+│       └── chat/route.ts           # بروكسي المحادثة المتدفقة
+├── components/
+│   ├── Navbar.tsx
+│   ├── Footer.tsx
+│   ├── ChatPlayground.tsx          # واجهة المحادثة (Client)
+│   └── ProjectsGrid.tsx            # بحث وتصنيف المشاريع (Client)
+└── lib/
+    ├── lessons.ts                  # محتوى الدروس
+    └── projects.ts                 # بيانات المشاريع
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## أوامر مفيدة
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| الأمر | الوظيفة |
+|---|---|
+| `npm run dev` | خادم التطوير |
+| `npm run build` | بناء الإنتاج |
+| `npm start` | تشغيل نسخة الإنتاج |
+| `npm run lint` | فحص الكود |
+
+## إضافة دروس جديدة
+
+عدّل `src/lib/lessons.ts` وأضف كائناً جديداً إلى المصفوفة `lessons` — ستُنشأ صفحته تلقائياً لأن صفحات الدروس تُولَّد من البيانات عبر `generateStaticParams`.
+
+## النشر
+
+الأسهل هو النشر على [Vercel](https://vercel.com): اربط المستودع وأضف متغير البيئة `OPENROUTER_API_KEY` في إعدادات المشروع.
