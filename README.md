@@ -2,6 +2,9 @@
 
 منصة عربية تفاعلية (RTL) لتعلّم الذكاء الاصطناعي وتطبيقه عملياً، مبنية بـ **Next.js 16 + Tailwind CSS 4**.
 
+> 🌐 **النسخة الحية:** https://ai-learning-lab-two.vercel.app
+> 📦 **المستودع:** https://github.com/hossamheshem7-jpg/ai-learning-lab
+
 ## المزايا
 
 - **📚 دروس عربية مبسطة** — 6 دروس كاملة: أساسيات النماذج اللغوية، هندسة الأوامر، RAG، الوكلاء، الضبط الدقيق، وبناء تطبيقك الأول.
@@ -70,4 +73,10 @@ src/
 
 ## النشر
 
-الأسهل هو النشر على [Vercel](https://vercel.com): اربط المستودع وأضف متغير البيئة `OPENROUTER_API_KEY` في إعدادات المشروع.
+الموقع منشور على [Vercel](https://vercel.com) والنسخة الحية متاحة على:
+**https://ai-learning-lab-two.vercel.app**
+
+- متغير البيئة `OPENROUTER_API_KEY` مضبوط على Vercel لبيئتي Production وPreview.
+- رابط مباشر يتم تحديثه يدوياً من الطرفية: `npx vercel --prod`
+- وللنشر التلقائي عند كل `git push`، اربط حساب GitHub من:
+  https://vercel.com/account/login-connections ثم نفّذ `npx vercel git connect`.
